@@ -1,5 +1,3 @@
-> **已迁移**：插件源与市场索引已移动到 https://github.com/lulumeng0217-max/PlugsManager 。本仓库仅保留历史 Release，不再更新。
-
 # goagent 插件市场（官方源）
 
 这是 goagent 的**官方插件市场仓库**：只放市场索引与发布说明，安装包放在 GitHub Release。
@@ -35,7 +33,7 @@ goagent 的「设置 → 插件」会读取本仓库 `main` 分支的 `index.jso
 
 - 二进制进 git 会让每次发布永久增大仓库，克隆越来越慢；GitHub 对单文件还有 100 MB 限制。
 - Release 资产是不可变、可回滚的独立对象，配合 `sha256` / `sig` 正好做完整性校验。
-- 源码与宿主 SDK 同仓库（`goagent/plugins/external/*`）才能保证编译一致；市场仓库只保存**索引 + 资产**，避免两边源码漂移。
+- 插件源码在独立仓库 [PlugsManager](https://github.com/lulumeng0217-max/PlugsManager)（依赖宿主模块 `gitee.com/meng-cl/goagent`）；本仓库只保存**索引**，安装包放 Release，避免源码与产物混在一起。
 
 这也是主流做法：
 
@@ -45,11 +43,11 @@ goagent 的「设置 → 插件」会读取本仓库 `main` 分支的 `index.jso
 
 ## 发布新版本（维护者）
 
-在 goagent 源码仓库里：
+在 PlugsManager 源码仓库里（`pluginpack` 命令随宿主模块一起提供，可用 `go run gitee.com/meng-cl/goagent/cmd/pluginpack`）：
 
 ```powershell
 # 1. 构建（版本号必须与插件握手版本一致，且是 major.minor.patch）
-go build -trimpath -ldflags "-s -w" -o dist/browser/bin/plugin-browser.exe ./plugins/external/browser
+go build -trimpath -ldflags "-s -w" -o dist/browser/bin/plugin-browser.exe ./plugins/browser
 
 # 2. 打包 + 签名
 go run ./cmd/pluginpack pack --dir dist/browser --id browser --version 1.0.1 `
@@ -57,7 +55,7 @@ go run ./cmd/pluginpack pack --dir dist/browser --id browser --version 1.0.1 `
 go run ./cmd/pluginpack sign --key <发布机私钥> --id browser --version 1.0.1 `
   --platform windows/amd64 --zip dist/browser-1.0.1-windows-amd64.zip
 
-# 3. 上传 Release 资产（tag 用 v1.0.1），4. 更新本仓库 index.json：
+# 3. 到本仓库（goagentplugs）创建 Release（tag 用 v1.0.1）并上传 zip，4. 更新本仓库 index.json：
 #    latest、versions[]、assets["windows/amd64"] 的 url/size/sha256/sig
 #    5. git push main
 ```
