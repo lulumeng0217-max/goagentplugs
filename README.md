@@ -1,3 +1,5 @@
+> **已迁移**：插件源与市场索引已移动到 https://github.com/lulumeng0217-max/PlugsManager 。本仓库仅保留历史 Release，不再更新。
+
 # goagent 插件市场（官方源）
 
 这是 goagent 的**官方插件市场仓库**：只放市场索引与发布说明，安装包放在 GitHub Release。
